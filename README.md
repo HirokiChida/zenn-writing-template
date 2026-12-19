@@ -1,12 +1,12 @@
 # Zenn Writing Template
 
-Obsidianで原稿を書き、VS CodeのDev ContainersでZennの表示を確認するためのテンプレートです。どちらも同じMarkdownファイルを開きます。文章を書くだけの日はDockerを起動する必要がありません。
+Obsidianで原稿を書き、Zenn CLIで表示を確認するテンプレートです。プレビューはローカルのNode.jsか、VS CodeのDev Containersで起動できます。
 
 [**自分のリポジトリを作る**](https://github.com/HirokiChida/zenn-writing-template/generate) · [ZennのGitHub連携ガイド](https://zenn.dev/zenn/articles/connect-to-github) · [Markdown記法](https://zenn.dev/zenn/articles/markdown-guide)
 
 ## 最初のプレビューまで
 
-Macでの手順です。Git、[Obsidian](https://obsidian.md/)、[Docker Desktop](https://www.docker.com/products/docker-desktop/)、[VS Code](https://code.visualstudio.com/) と [Dev Containers拡張](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) を用意します。Mac側にNode.jsを入れる必要はありません。
+Gitと[Obsidian](https://obsidian.md/)を用意します。クローン後は A・B のどちらかを選んでください。
 
 1. 上の「自分のリポジトリを作る」または **Use this template → Create a new repository** を選びます。下書きを非公開にしたい場合は **Private** を選びます。
 2. 作成した自分のリポジトリの **Code** からURLをコピーしてクローンします。次はリポジトリ名が `zenn-content` の例です。`YOUR_NAME` を自分のGitHubユーザー名に置き換えてください。
@@ -16,15 +16,32 @@ Macでの手順です。Git、[Obsidian](https://obsidian.md/)、[Docker Desktop
    cd zenn-content
    ```
 
-3. Docker Desktopを起動し、VS Codeでクローンしたフォルダを開きます。⌘⇧P で **Dev Containers: Reopen in Container** を選びます。初回はNode.js 24のイメージ取得と依存関係のインストールが完了するまで待ちます。
-4. VS Code内のターミナルで次を実行します。
+### A. ローカルのNode.jsで起動する（実機未検証）
+
+Node.js 24系とnpmがある場合は、リポジトリ直下で次を実行します。DockerとVS Codeは不要です。
+
+```bash
+npm ci --ignore-scripts
+npm run preview
+```
+
+次回からは `npm run preview` だけで起動できます。依存関係を変更したときや、同じ作業フォルダでコンテナとローカルを切り替えるときは、プレビューを停止し、切り替え先で `npm ci --ignore-scripts` を再実行してください。
+
+### B. Dev Containersで起動する（Apple Silicon搭載のMacで確認済み）
+
+[Docker Desktop](https://www.docker.com/products/docker-desktop/)、[VS Code](https://code.visualstudio.com/) と [Dev Containers拡張](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) を用意します。Mac側にNode.jsを入れる必要はありません。
+
+1. Docker Desktopを起動し、VS Codeでクローンしたフォルダを開きます。⌘⇧P で **Dev Containers: Reopen in Container** を選びます。初回はNode.js 24のイメージ取得と依存関係のインストールが完了するまで待ちます。
+2. VS Code内のターミナルで次を実行します。
 
    ```bash
    npm run list
    npm run preview
    ```
 
-5. [プレビューを開く](http://127.0.0.1:8000) →「プレビューで試す、表とコードとメッセージ枠」を選びます。終了は Ctrl+C です。
+### 共通の確認手順
+
+[プレビューを開く](http://127.0.0.1:8000) →「プレビューで試す、表とコードとメッセージ枠」を選びます。終了は Ctrl+C です。
 
 ## Obsidianで編集する
 
@@ -49,7 +66,7 @@ Macでの手順です。Git、[Obsidian](https://obsidian.md/)、[Docker Desktop
 
 ## 自分の記事を作る
 
-プレビューを起動したまま、コンテナの別のターミナルで実行します。
+プレビューを起動したまま、プレビューと同じ環境で別のターミナルを開き、リポジトリ直下で実行します。
 
 ```bash
 npm run article
@@ -83,7 +100,7 @@ Zennのデプロイ履歴と下書き一覧を確認します。**一般公開�
 | 症状 | 確認すること |
 | --- | --- |
 | プレビューが開かない | VS Codeの「ポート」タブで8000番に対応するローカルアドレスを開きます。 |
-| zenn が見つからない | コンテナ内のリポジトリ直下で `npm ci --ignore-scripts` を実行します。 |
+| zenn が見つからない | プレビューを起動する環境のリポジトリ直下で `npm ci --ignore-scripts` を実行します。 |
 | 設定変更が反映されない | Dev Containers: Rebuild Container を実行します。 |
 | 記事がZennに現れない | push先のブランチ、記事の配置、Zennのデプロイ履歴を確認します。 |
 
