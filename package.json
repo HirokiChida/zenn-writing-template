@@ -1,0 +1,13 @@
+{
+  "name": "zenn-content",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "zenn preview --host 127.0.0.1 --port 8000",
+    "article": "zenn new:article",
+    "list": "zenn list:articles"
+  },
+  "devDependencies": {
+    "zenn-cli": "0.5.20"
+  }
+}

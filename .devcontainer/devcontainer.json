@@ -1,0 +1,11 @@
+{
+  "name": "Zenn Writing",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "remoteUser": "node",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Zenn Preview", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "npm ci --ignore-scripts",
+  "waitFor": "postCreateCommand"
+}
