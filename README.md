@@ -32,6 +32,21 @@ Macでの手順です。Git、[Obsidian](https://obsidian.md/)、[Docker Desktop
 
 [サンプル記事](articles/zenn-preview-sample.md)の最初の一文を編集し、保存してブラウザでも確認してください。表や太字は執筆中に、ファイル名付きコードブロックやメッセージ枠はZenn CLIで確認します。
 
+## 画像を載せる
+
+サンプル記事の「画像を表示する」を開き、ObsidianとZenn CLIが同じ原稿を使う図が表示されるか、Zenn CLIのプレビューで確認します。
+
+1. Obsidianの「設定」→「ファイルとリンク」で、新規添付ファイルの保存先を指定フォルダにし、保管庫直下の `images` を選びます。
+2. 画像を貼り付けたら、ソースモードでリンクを確認します。Zennでは先頭のスラッシュを含めて `/images/` から書きます。`![[...]]` や `../images/...` になった場合は、次の形式に直してください。
+
+   ```markdown
+   ![Obsidianで編集する原稿をZenn CLIでプレビューする](/images/writing-preview.png)
+   ```
+
+3. 自分の画像ではファイル名と説明文を置き換え、プレビューで表示を確認します。下のGit操作では原稿と一緒に画像も追加します（例 `git add images/my-example.png`）。
+
+[Zennの画像配置ルール](https://zenn.dev/zenn/articles/deploy-github-images)に従い、画像は1枚3MB以内の PNG、JPG、JPEG、GIF、WebP を使います。公開してよい画像だけを置いてください。
+
 ## 自分の記事を作る
 
 プレビューを起動したまま、コンテナの別のターミナルで実行します。

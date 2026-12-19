@@ -29,4 +29,10 @@ console.log(message)
 この枠はZenn独自の記法です。Obsidianとブラウザで表示を見比べてみましょう。
 :::
 
+## 画像を表示する
+
+![Obsidianで編集する原稿をZenn CLIでプレビューする](/images/writing-preview.png)
+
+中央の `article.md` が、左右のツールで共有する原稿です。自分の画像でも試すときは、リポジトリ直下の `images` に保存し、上の画像のファイル名と説明文を書き換えてください。
+
 次はターミナルで `npm run article` を実行し、自分の記事を作ってみましょう。
